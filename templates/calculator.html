@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Advanced Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+
+<body>
+    <div class="calculator-container">
+        <div class="calculator">
+            <div class="brand">ProCalc</div>
+            <form method="POST" id="calc-form">
+                <input type="text" name="expression" id="display" value="{{ expression }}" readonly />
+                <div class="button-grid">
+                    {% for btn in ['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+'] %} {% if btn == '=' %}
+                    <button type="submit" class="btn equals">{{ btn }}</button> {% else %}
+                    <button type="button" class="btn" onclick="appendToDisplay('{{ btn }}')">{{ btn }}</button> {% endif %} {% endfor %}
+                    <button type="button" class="btn clear" onclick="clearDisplay()">C</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="popup" class="popup">{{ result }}</div>
+    <script>
+        function appendToDisplay(value) {
+            let display = document.getElementById('display');
+            display.value += value;
+        }
+
+        function clearDisplay() {
+            let display = document.getElementById('display');
+            display.value = '';
+        }
+        window.onload = function() {
+            var popup = document.getElementById('popup'); { %
+                if result %
+            }
+            popup.style.display = 'block';
+            setTimeout(function() {
+                popup.style.display = 'none';
+            }, 5000); { %
+                else %
+            }
+            popup.style.display = 'none'; { % endif %
+            }
+        };
+    </script>
+</body>
+
+</html>
